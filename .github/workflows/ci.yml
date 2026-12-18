@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: kubeconform
+        run: |
+          docker run --rm -v "$PWD:/work" ghcr.io/yannh/kubeconform:latest \
+            -strict -summary -ignore-missing-schemas /work/apps
+      - name: kube-linter
+        uses: stackrox/kube-linter-action@v1
+        with:
+          directory: apps
+          config: .kube-linter.yaml
+
+  receiver:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: audit-receiver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - run: docker build -t audit-receiver .

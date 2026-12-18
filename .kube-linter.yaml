@@ -1,0 +1,7 @@
+checks:
+  addAllBuiltIn: false
+  include:
+    - unset-cpu-requirements
+    - unset-memory-requirements
+    - latest-tag
+    - privilege-escalation-container
