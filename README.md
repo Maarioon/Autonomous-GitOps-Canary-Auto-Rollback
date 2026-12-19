@@ -1,4 +1,4 @@
-# gitops-argocd-canary
+# Autonomous GitOps & Canary Auto-Rollback
 
 GitOps delivery for the `payment-api` service. Git is the only way to change what runs in the `production` namespace: **Argo CD** reconciles the cluster to `main`, **Argo Rollouts** performs the canary, and a small **audit receiver** records every sync and rollback event so there is a durable answer to "who changed what, when".
 
